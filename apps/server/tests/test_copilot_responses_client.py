@@ -26,7 +26,7 @@ def test_responses_payload_moves_system_message_to_instructions():
 
 
 @pytest.mark.parametrize("stream", [False, True])
-def test_default_generation_uses_sol_with_low_reasoning(monkeypatch, stream):
+def test_default_generation_uses_sol_with_medium_reasoning(monkeypatch, stream):
     default_model = Settings.model_fields["OPENAI_GENERATION_MODEL"].default
     monkeypatch.setattr(settings, "OPENAI_GENERATION_MODEL", default_model)
 
@@ -38,7 +38,7 @@ def test_default_generation_uses_sol_with_low_reasoning(monkeypatch, stream):
     )
 
     assert payload["model"] == "gpt-6.2-sol"
-    assert payload["reasoning"] == {"effort": "low"}
+    assert payload["reasoning"] == {"effort": "medium"}
 
 
 def test_response_is_normalized_for_existing_chat_callers():
