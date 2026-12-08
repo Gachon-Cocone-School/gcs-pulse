@@ -67,7 +67,7 @@ class CopilotClient:
             "stream": stream,
         }
         if model == "gpt-6.2-sol":
-            payload["reasoning"] = {"effort": "low"}
+            payload["reasoning"] = {"effort": "medium"}
         if instructions:
             payload["instructions"] = "\n\n".join(instructions)
         if max_tokens:
